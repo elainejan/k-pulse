@@ -1,0 +1,21 @@
+// Album & single releases — update dates as schedules change
+export const releases = [
+  { title: "ARIRANG", artist: "BTS", type: "Album", date: "2026-03-20", label: "BIGHIT MUSIC" },
+  { title: "Rich Man", artist: "aespa", type: "Single", date: "2026-06-17", label: "SM Entertainment" },
+  { title: "Like It Like That", artist: "BABYMONSTER", type: "Single", date: "2026-06-17", label: "YG Entertainment" },
+  { title: "Kiss & Tell", artist: "LE SSERAFIM", type: "Mini Album", date: "2026-06-10", label: "SOURCE MUSIC" },
+  { title: "LOVE ATTACK", artist: "IVE", type: "Single", date: "2026-06-03", label: "Starship Entertainment" },
+  { title: "Blue Valentine", artist: "NMIXX", type: "Single", date: "2026-05-26", label: "JYP Entertainment" },
+  { title: "TOO BAD", artist: "G-DRAGON", type: "Album", date: "2026-02-25", label: "Galaxy Corporation" },
+  { title: "REBEL HEART", artist: "IVE", type: "EP", date: "2025-01-13", label: "Starship Entertainment" },
+  { title: "HOT", artist: "LE SSERAFIM", type: "Mini Album", date: "2025-03-14", label: "SOURCE MUSIC" },
+  { title: "CRAZY", artist: "LE SSERAFIM", type: "Single", date: "2024-08-30", label: "SOURCE MUSIC" },
+  { title: "Supernova", artist: "aespa", type: "Single", date: "2024-05-27", label: "SM Entertainment" },
+  { title: "How Sweet", artist: "NewJeans", type: "Single", date: "2024-05-24", label: "ADOR" },
+  { title: "ONE OF A KIND", artist: "RIIZE", type: "Mini Album", date: "2026-06-24", label: "SM Entertainment" },
+  { title: "Upside Down", artist: "ENHYPEN", type: "Mini Album", date: "2026-06-27", label: "BELIFT LAB" },
+  { title: "Stray Kids", artist: "Stray Kids", type: "Album", date: "2026-07-04", label: "JYP Entertainment" },
+  { title: "TWS 2nd Mini Album", artist: "TWS", type: "Mini Album", date: "2026-07-11", label: "PLEDIS Entertainment" },
+  { title: "Killin' It Girl", artist: "J-Hope", type: "Single", date: "2026-06-20", label: "BIGHIT MUSIC" },
+  { title: "FLOWER", artist: "JISOO", type: "Single", date: "2026-06-17", label: "BLISSOO" },
+];

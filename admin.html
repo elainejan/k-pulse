@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>K-Pulse Admin</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <nav class="topnav">
+      <div class="container topnav__inner">
+        <a class="brand" href="index.html">K-Pulse</a>
+        <a class="topnav__link" href="index.html">← Back to app</a>
+      </div>
+    </nav>
+
+    <main class="container admin-page">
+      <section class="admin-panel">
+        <header class="admin-header">
+          <div>
+            <p class="today-header__eyebrow">Admin</p>
+            <h1>Add a new group</h1>
+            <p class="muted">Enter profile details and members. If Firebase is configured, the group will be saved automatically.</p>
+          </div>
+        </header>
+
+        <form id="groupForm" class="admin-form">
+          <div class="form-grid">
+            <label>
+              Group name
+              <input id="groupName" name="groupName" required placeholder="AB6IX" />
+            </label>
+            <label>
+              Category
+              <select id="groupCategory" name="groupCategory" required>
+                <option value="girl-group">Girl Group</option>
+                <option value="boy-group">Boy Group</option>
+                <option value="co-ed">Co-ed</option>
+                <option value="band">Band</option>
+                <option value="duo">Duo</option>
+                <option value="soloist-female">Female Soloist</option>
+                <option value="soloist-male">Male Soloist</option>
+              </select>
+            </label>
+            <label>
+              Type label
+              <input id="groupTypeLabel" name="groupTypeLabel" placeholder="Girl Group" />
+            </label>
+            <label>
+              Debut date
+              <input id="groupDebutDate" name="groupDebutDate" type="date" placeholder="2020-05-22" />
+            </label>
+            <label>
+              Agency
+              <input id="groupAgency" name="groupAgency" placeholder="JYP Entertainment" />
+            </label>
+            <label>
+              Fandom
+              <input id="groupFandom" name="groupFandom" placeholder="MIDZY" />
+            </label>
+            <label>
+              Origin
+              <input id="groupOrigin" name="groupOrigin" placeholder="Seoul, South Korea" />
+            </label>
+            <label class="full-width">
+              Description
+              <textarea id="groupDescription" name="groupDescription" rows="4" placeholder="A short group description."></textarea>
+            </label>
+            <label class="full-width">
+              Image URL
+              <input id="groupImage" name="groupImage" placeholder="https://cdn.kpopping.com/groups/AB6IX/profile.jpg" />
+            </label>
+          </div>
+
+          <section class="members-panel">
+            <div class="members-header">
+              <div>
+                <h2>Members</h2>
+                <p class="muted">Add one member per row. Only stage name is required.</p>
+              </div>
+              <button id="addMemberBtn" type="button" class="page-btn">Add member</button>
+            </div>
+
+            <div id="membersList" class="members-list"></div>
+          </section>
+
+          <div class="form-actions">
+            <button type="submit" class="page-btn">Save group</button>
+            <button id="copyJsonBtn" type="button" class="page-btn page-btn--secondary">Copy JSON</button>
+            <button id="downloadJsonBtn" type="button" class="page-btn page-btn--secondary">Download JSON</button>
+          </div>
+        </form>
+
+        <div id="statusMessage" class="status-row"></div>
+        <pre id="jsonOutput" class="json-output hidden"></pre>
+      </section>
+    </main>
+
+    <script type="module" src="./admin.js"></script>
+  </body>
+</html>

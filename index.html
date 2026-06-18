@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>K-Pulse | Korean Idol Profiles</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <nav class="topnav">
+      <div class="container topnav__inner">
+        <a class="brand" href="index.html">K-Pulse</a>
+        <nav class="view-tabs" id="viewTabs" role="tablist" aria-label="Main sections">
+          <button class="view-tab active" data-view="today" role="tab" aria-selected="true">Today</button>
+          <button class="view-tab" data-view="browse" role="tab" aria-selected="false">Browse</button>
+          <button class="view-tab" data-view="quizzes" role="tab" aria-selected="false">Quizzes</button>
+        </nav>
+        <a class="topnav__link" href="admin.html">Add group</a>
+        <span class="topnav__stats" id="navStats"></span>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="container hero__inner">
+        <h1>Korean Idol &amp; Band Profiles</h1>
+        <p>Your daily K-pop hub — birthdays, debuts, new music, and quizzes.</p>
+        <div class="hero__stats">
+          <div class="stat-card">
+            <span class="stat-card__value" id="statGroups">—</span>
+            <span class="stat-card__label">Profiles</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-card__value" id="statMembers">—</span>
+            <span class="stat-card__label">Members</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-card__value" id="statAgencies">—</span>
+            <span class="stat-card__label">Agencies</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Today -->
+      <section id="todayPanel" class="view-panel">
+        <header class="today-header">
+          <div>
+            <p class="today-header__eyebrow">Today in K-pop</p>
+            <h2 id="todayHeading">Loading…</h2>
+          </div>
+        </header>
+
+        <div class="today-grid">
+          <article class="today-card">
+            <h3 class="today-card__title">🎂 Birthdays</h3>
+            <div id="birthdaysToday" class="today-list"></div>
+          </article>
+
+          <article class="today-card">
+            <h3 class="today-card__title">🎉 Group Anniversaries</h3>
+            <div id="anniversariesToday" class="today-list"></div>
+          </article>
+
+          <article class="today-card today-card--wide">
+            <h3 class="today-card__title">💿 Released Today</h3>
+            <div id="releasesToday" class="today-list"></div>
+          </article>
+
+          <article class="today-card today-card--wide">
+            <h3 class="today-card__title">📅 Coming Soon</h3>
+            <div id="releasesUpcoming" class="today-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Browse -->
+      <section id="browsePanel" class="view-panel hidden">
+        <section class="toolbar">
+          <label class="search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16ZM21 21l-4.35-4.35"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Search by name, agency, or position…"
+            />
+          </label>
+
+          <label class="sort">
+            <span>Sort by</span>
+            <select id="sortFilter">
+              <option value="name-asc">Name A–Z</option>
+              <option value="debut-desc">Newest debut</option>
+              <option value="debut-asc">Oldest debut</option>
+              <option value="members-desc">Most members</option>
+            </select>
+          </label>
+
+          <button id="seedBtn" class="seed-btn" type="button" title="Upload featured profiles to Firebase">
+            Sync to Firebase
+          </button>
+        </section>
+
+        <section class="category-tabs" id="categoryTabs" role="tablist">
+          <button class="tab active" data-category="all" role="tab">All</button>
+          <button class="tab" data-category="girl-group" role="tab">Girl Groups</button>
+          <button class="tab" data-category="boy-group" role="tab">Boy Groups</button>
+          <button class="tab" data-category="co-ed" role="tab">Co-ed</button>
+          <button class="tab" data-category="band" role="tab">Bands</button>
+          <button class="tab" data-category="duo" role="tab">Duos</button>
+          <button class="tab" data-category="soloist-female" role="tab">Female Solo</button>
+          <button class="tab" data-category="soloist-male" role="tab">Male Solo</button>
+        </section>
+
+        <section class="status-row">
+          <p id="dataStatus" class="status"></p>
+          <p id="resultCount" class="result-count"></p>
+        </section>
+
+        <section id="groupsGrid" class="groups-grid" aria-live="polite"></section>
+
+        <nav class="pagination" id="pagination" aria-label="Results pages"></nav>
+      </section>
+
+      <!-- Quizzes -->
+      <section id="quizPanel" class="view-panel hidden">
+        <header class="quiz-header">
+          <h2>K-pop Quizzes</h2>
+          <p>Test your knowledge with quick quizzes built from featured profiles.</p>
+        </header>
+
+        <div id="quizPicker" class="quiz-picker"></div>
+        <div id="quizPlay" class="quiz-play hidden"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <p>
+          Profile data referenced from
+          <a href="https://kprofiles.com/" target="_blank" rel="noopener noreferrer">Kprofiles</a>.
+          Images from
+          <a href="https://kpopping.com/" target="_blank" rel="noopener noreferrer">Kpopping</a>.
+          Featured profiles stored in
+          <a href="https://console.firebase.google.com/project/k-pulse-c377a/firestore" target="_blank" rel="noopener noreferrer">Firebase</a>.
+        </p>
+      </div>
+    </footer>
+
+    <dialog id="detailDialog" class="detail-dialog">
+      <button class="detail-dialog__close" type="button" aria-label="Close">✕</button>
+      <article id="dialogContent"></article>
+    </dialog>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
